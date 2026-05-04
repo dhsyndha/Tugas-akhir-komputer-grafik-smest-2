@@ -1,0 +1,871 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f7;
+  color: #202124;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: #e0e0e0;
+    box-shadow: inset 0 -1px 0 #babbbc;
+    user-select: none;
+    height: 70px;
+    padding: 0 6px;
+    overflow-x: auto;
+    box-sizing: border-box;
+    flex-grow: 1;
+    min-width: 0;
+
+}
+  /* Controls */
+  .controls {
+    display: flex;
+    gap: 8px;
+    width: 72px;
+    flex-shrink: 0;
+  }
+  .button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    flex-shrink: 0;
+  }
+  
+
+.container {
+  display: flex;
+  flex-grow: 1;
+  height: calc(100vh - 80px); /*konten utama) mengisi sisa layar yang ada di bawah header supaya pas tinggi layar tanpa perlu scroll ekstra.*/
+}
+
+.sidebar {
+  width: 250px;
+  background-color: #f0f0f0;
+  padding: 1rem;
+  overflow-y: auto;
+  box-shadow: inset -1px 0 0 #ccc;
+  flex: 0 0 250px; /* tidak membesar/mengecil, tetap 250px */
+}
+
+  /* Individual tabs */
+  .tab {
+    display: flex;
+    align-items: center;
+    background: #f9f9f9;
+    padding: 6px 14px 6px 12px;
+    border-radius: 8px 8px 0 0;
+    margin-right: 7px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #3c4043;
+    user-select: none;
+    box-shadow:
+      inset 0 -1px 2px rgba(0,0,0,0.05);
+    cursor: pointer;
+    white-space: nowrap;
+    position: relative;
+    flex-shrink: 0;/*biar pisisinya tetep sama*/
+  }
+  .tab.selected {
+    background: white;
+    color: #1967d2;
+    box-shadow: 0 0 10px #a5c5f4;
+    font-weight: 700;
+  }
+
+
+.tab-bar {
+  display: flex;
+    overflow-x: auto;
+    flex-grow: 1;
+    align-items: center;
+    min-width: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #bbb transparent;
+    padding-left: 10px;
+    box-sizing: border-box;
+}
+
+
+
+/* Close button */
+  .close-btn {
+    margin-top: 2px;
+    margin-left: 8px;
+    font-size: 14px;
+    line-height: 1;
+    color: #888;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 1px 4px 0 4px;
+    border-radius: 4px;
+    user-select: none;
+    transition: color 0.2s ease;
+  }
+  .close-btn:hover {
+    color: #f44336;
+  }
+
+  
+  
+  /* Dashboard items list */
+  .tablist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dash-item {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #202124;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+  }
+  .dash-item:hover,
+  .dash-item:focus {
+    background: #e8f0fe;
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.5);
+    outline: none;
+  }
+  .dash-item:active {
+    background: #d7e2fd;
+  }
+
+  
+.content {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #fff;
+  overflow-y: auto;
+  flex: 1;
+  padding: 20px;
+}
+
+
+/*tabel yang ada di pert 1*/
+
+.table-container {
+  margin: 20px auto;
+  overflow-x: auto;
+  max-width: 600px;
+}
+
+.grafik-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.grafik-table td {
+  border: 1px solid #333;
+  padding: 12px;
+  font-weight: bold;
+}
+
+.bg-pink {
+  background-color: #fde9e9;
+  color: #a00;
+}
+
+.bg-blue {
+  background-color: #d8eafd;
+  color: #004080;
+}
+
+.bg-yellow {
+  background-color: #fff85b;
+  color: #333300;
+}
+
+/*kurva pert 5*/
+input { width: 60px; margin: 2px; }
+        canvas { border: 1px solid #000; margin-top: 10px; }
+        .input-group { margin-bottom: 10px; }
+        .output, .penjelasan-bawah {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        .penjelasan-bawah {
+            background: #f0f8ff;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 15px;
+        }
+        table, td {
+            border: 1px solid #888;
+        }
+       td {
+            padding: 8px;
+            text-align: center;
+        }
+
+    .hasil { margin-top: 20px; }
+
+    /*pert 2*/
+/*rgb & hsv*/
+    input {
+      width: 100%;
+      margin: 5px 0 15px;
+      padding: 8px;
+    }
+.result {
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.color-preview {
+  width: 100%;
+  height: 50px;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+
+
+.rgb {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 10px;
+}
+
+    .output-rgb {
+      flex: 2;
+      background: #fefefe;
+      margin-top: -5px;
+      padding: 20px;
+      border-left: 5px solid #3498db;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.05);
+    }
+
+.container2 {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 50px;
+}
+
+    .input-section {
+      flex: 1;
+    }
+
+    button {
+      margin-top: 10px;
+    }
+
+    .preview-box {
+      width: 100px;
+      height: 100px;
+      border: 1px solid #ccc;
+      margin-top: 10px;
+      margin-left: -90px;
+    }
+
+    .output-section {
+      flex: 2;
+      background: #fefefe;
+      margin-top: -5px;
+      padding: 20px;
+      border-left: 5px solid #3498db;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.05);
+    }
+    
+
+
+    h2 {
+      margin-bottom: 10px;
+    }
+    
+/*pert 3*/
+    .tab-bar button {
+      padding: 5px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    .active-tab {
+      background-color: #4CAF50;
+      color: white;
+    }
+    #canvas {
+      border: 1px solid #000;
+      margin-top: 20px;
+    }
+    .titik{
+    width: 75%;
+    background: #f5f5f5;
+    padding: 10px;
+    border-left: 5px solid #444;
+    font-family: monospace;
+    white-space: pre-wrap;
+    height: 300px;
+    overflow-y: auto;
+    flex: 1;
+    }
+    
+
+    /*pert 3 garis*/
+
+.output-algo pre {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+
+}
+    .garis{
+
+  background: #f5f5f5;
+  padding: 10px;
+  border-left: 5px solid #444;
+  font-family: monospace;
+  white-space: pre-wrap;
+  height: 300px;
+  overflow-y: auto;
+  flex: 1;
+    }
+    /*pert 3 burce*/
+
+.lebels1 {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .y-labels {
+      display: grid;
+      grid-template-rows: repeat(7, 30px);
+      margin-right: 0px;
+      width: 30px;
+    }
+
+    .y-labels div {
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(11, 30px);
+      grid-template-rows: repeat(7, 30px);
+    }
+
+    .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #000;
+      border-radius: 50%;
+    }
+
+    .active {
+      background-color: #444;
+    }
+
+    .x-labels {
+      display: grid;
+      grid-template-columns: repeat(11, 30px);
+      margin-top: 5px;
+    }
+
+    .x-labels div {
+      text-align: center;
+      height: 20px;
+      line-height: 20px;
+    }
+    /*pert 4*/
+
+    .pert4 {
+      margin-bottom: 20px;
+    }
+    .container1 {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    canvas {
+      border: 1px solid black;
+      background-color: #fff;
+    }
+    .log {
+
+    background: #f5f5f5;
+    padding: 10px;
+    border-left: 5px solid #444;
+    font-family: monospace;
+    white-space: pre-wrap;
+    height: 400px;
+    overflow-y: auto;
+    flex: 1;
+    }
+
+    /*pert 6*/
+        .pert-6 {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .form-section {
+      flex: 1;
+      min-width: 320px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .canvas-section {
+      flex: 2;
+      min-width: 400px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px 10px;
+      text-align: center;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 80px;
+      padding: 5px;
+    }
+
+    input[type="color"] {
+      width: 40px;
+      height: 30px;
+      padding: 0;
+      border: none;
+    }
+
+    .pert6 {
+      border: 2px solid #0077cc;
+      border-radius: 8px;
+      background: white;
+      width: 100%;
+      height: auto;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      margin: auto;
+    }
+
+
+    /*pert7*/
+
+    .h1 {
+      font-size: 28px;
+      color: #003366;
+      margin-bottom: 20px;
+    }
+    .select {
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      background-color: #ffffff;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    .select:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .pert7 {
+      background: #fff;
+      border: 2px solid #aaa;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    .box1 {
+      background: #ffffff;
+      max-width: 760px;
+      width: 90%;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .box:hover {
+      transform: scale(1.01);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    .judul {
+      font-weight: bold;
+      font-size: 20px;
+      color: #004488;
+      margin-bottom: 10px;
+    }
+    .subjudul {
+      font-weight: bold;
+      margin-top: 15px;
+      color: #0077aa;
+    }
+    .footer {
+      font-size: 14px;
+      color: #666;
+      margin-top: 30px;
+    }
+
+    /*pert 8*/
+    .pert8{
+      max-width: 50%;
+    background: #d7e5e5;
+    margin-top: 50px;
+    padding: 20px;
+    border-left: 5px solid #3498db;
+    border-radius: 10px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.08);
+    }
+
+    /*dashboard*/
+    .ds {
+      max-width: 950px;
+      margin: auto;
+      background-color: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+    .h2 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+    }
+    .tmbl {
+      height: 40px;
+      width: 100px;
+      margin-top: -1px;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tmbl:hover {
+      background-color: #2980b9;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      padding: 10px;
+      background: #ecf0f1;
+      margin-bottom: 6px;
+      border-radius: 8px;
+    }
+    #ttl {
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .charts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      margin-top: 40px;
+    }
+    .cnvs {
+      max-width: 400px;
+      max-height: 300px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .pnjlsn {
+      background: #d7e5e5;
+      margin-top: 50px;
+      padding: 20px;
+      border-left: 5px solid #3498db;
+      border-radius: 10px;
+      box-shadow: 0 0 6px rgba(0,0,0,0.08);
+    }
+    .pnjlsn h3 {
+      color: #2c3e50;
+    }
+    .pnjlsn p, .pnjlsn ul {
+      line-height: 1.6;
+    }
+
+    /*pert 9*/
+
+        .pert9 {
+      border: 1px solid #ccc;
+      background: #fff;
+      display: block;
+      margin: 0 auto 20px;
+    }
+
+    .penjelasan-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .penjelasan9 {
+      background: #eef;
+      padding: 12px;
+      border-radius: 8px;
+    }
+
+    .judul9 {
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    code {
+      background: #ddd;
+      padding: 2px 4px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .pre {
+      margin: 0;
+    }
+
+    /*pert10*/
+    .curve{
+      border: 2px solid #90caf9;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+
+    /*pert 11*/
+  
+     
+    .label11 {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .select11 {
+      font-size: 16px;
+      padding: 6px 10px;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+    }
+
+    .container11 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .info {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      max-width: 500px;
+    }
+
+    .canvas11 {
+      display: block;
+      margin: 0 auto 20px;
+      border: 2px solid #444;
+      border-radius: 6px;
+    }
+
+    .penjelasan-detail {
+      padding: 10px 15px;
+      border-radius: 8px;
+      background: #f1f8e9;
+      color: #33691e;
+      font-size: 15px;
+    }
+
+    .penjelasan-detail h3 {
+      margin-top: 0;
+      color: #2e7d32;
+    }
+
+    .gambar-box {
+      text-align: center;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    img {
+      max-width: 300px;
+      border-radius: 10px;
+      border: 2px solid #bbb;
+    }
+
+    .fallback {
+      color: red;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    #label {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    /*pert12*/
+
+        .cnvs12 {
+      background: white;
+      border: 2px solid #555;
+      display: block;
+      margin: 30px auto;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 10px;
+            margin-left: 200px;
+            margin-top: 5px;
+    }
+
+
+    .explanation {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-top: 40px;
+    }
+
+
+    /*pert 13*/
+    
+    .canvas13 {
+      border: 3px solid #333;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .button13 {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .pert13 {
+      margin-left: 50px;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .warna-box {
+      margin-top: 15px;
+      background: #f1f3f5;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .warna-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid #aaa;
+    }
+
+    .penjelasan13 p {
+      margin: 8px 0;
+    }
+
+    .penjelasan13 b {
+      color: #0077cc;
+    }
+    
